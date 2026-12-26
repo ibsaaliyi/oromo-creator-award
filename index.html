@@ -58,13 +58,24 @@
  </section>
 
  <section class="panel manual">
-  <h2>Karaa biraa (harkaan)</h2>
-  <p class="note">Telebirr fi CBE harkaan lakkaa'amu: kaffaltee booda
-   maqaa dorgomaa fi vote meeqa akka ta'e note irratti barreessi.
-   Lakkoofsi vote kaffaltiin erga mirkanaa'ee booda haaromfama.</p>
-  <a href="tel:*127%23" id="telebirr">Telebirr *127# bilbili</a>
-  <a href="tel:*847%23" id="cbe">CBE Birr *847# bilbili</a>
-  
+  <h2>🇪🇹 Ethiopia — Telebirr / CBE</h2>
+  <p class="note">Vote 5 = 200 birr. Dura kaffali, sana booda unka armaan gadii guuti — kaffaltiin kee mirkanaa'inaan vote kee dabalama.</p>
+  <p>
+   <a href="tel:*127%23" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700;margin:.2rem">Telebirr *127# bilbili</a>
+   <a href="tel:*847%23" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700;margin:.2rem">CBE *847# bilbili</a>
+  </p>
+  <p class="note">Telebirr: +251 90 386 5459 &nbsp;·&nbsp; CBE: 1000450408143</p>
+  <h3 style="margin:.8rem 0 .3rem">Kaffaleera ✅ (unka guuti)</h3>
+  <input id="pName" placeholder="Maqaa keessan" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
+  <input id="pPhone" placeholder="Lakkoofsa bilbilaa (kan ittiin kaffaltan)" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
+  <input id="pHandle" placeholder="Dorgomaa filattan (@maqaa)" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
+  <input id="pVotes" type="number" min="5" step="5" placeholder="Vote meeqa? (5, 10, 15...)" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
+  <select id="pMethod" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
+   <option value="Telebirr">Telebirr</option>
+   <option value="CBE">CBE</option>
+  </select>
+  <button id="pSend" style="padding:.7rem 1.2rem;border-radius:10px;border:0;background:#f2c14e;color:#000;font-weight:700">Kaffaleera — Ergi</button>
+  <p id="pMsg" role="status"></p>
   <p class="note" id="noteText"></p>
  </section>
 
@@ -240,6 +251,14 @@ async function loadComments() {
       "<br>" + c.text.replace(/</g, "&lt;") + "</p>").join("");
   } catch (e) {}
 }
+$("pSend").addEventListener("click", async () => {
+  const name = $("pName").value.trim(), handle = $("pHandle").value.trim();
+  const votes = parseInt($("pVotes").value, 10) || 0;
+  if (!name || !handle || !votes) { $("pMsg").textContent = "Maqaa, dorgomaa fi vote guuti."; return; }
+  const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/pay-claim", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name, phone: $("pPhone").value.trim(), handle, votes, method: $("pMethod").value }) });
+  $("pMsg").textContent = r.ok ? "Galatoomaa! Kaffaltiin keessan galmaa'eera — mirkanaa'inaan vote keessan dabalama ✅" : "Rakkoon uumameera, irra deebi'aa.";
+});
 $("cSend").addEventListener("click", async () => {
   const name = $("cName").value.trim(), text = $("cText").value.trim();
   if (!name || !text) { $("cMsg").textContent = "Maqaa fi yaada barreessi."; return; }
