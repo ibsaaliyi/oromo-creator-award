@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="om"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Oromo Creator Award — Ibsaa</title>
+<style>
+ body{margin:0;font-family:system-ui,sans-serif;background:#14100a;color:#f5ead2}
+ header{text-align:center;padding:2rem 1rem 1rem}
+ .trophy{font-size:4rem}
+ h1{color:#f2c14e;margin:.3rem 0}
+ .sub{color:#cbbd97}
+ .prize{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1rem}
+ .prize div{border:1px solid #f2c14e55;border-radius:12px;padding:.8rem 1.2rem}
+ main{max-width:960px;margin:auto;padding:1rem}
+ input[type=search]{width:100%;padding:.8rem;border-radius:10px;border:1px solid #555;background:#20180e;color:#fff;font-size:1rem}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+ .card{border:1px solid #f2c14e44;border-radius:12px;padding:1rem;text-align:center;background:#1d160c}
+ .card.sel{border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e66}
+ .ava{width:110px;height:110px;border-radius:50%;background:#f2c14e;color:#14100a;
+      display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;margin:auto;object-fit:cover}
+ .badge{display:inline-block;background:#f2c14e;color:#14100a;border-radius:999px;
+        padding:.15rem .7rem;font-weight:700;margin:.4rem 0}
+ button{background:#f2c14e;border:0;border-radius:10px;padding:.7rem 1.1rem;
+        font-weight:700;cursor:pointer;font-size:1rem}
+ .panel{border:1px solid #f2c14e55;border-radius:12px;padding:1rem;margin:1.2rem 0;background:#1d160c}
+ .manual a{display:inline-block;margin:.3rem;padding:.7rem 1.1rem;border:1px solid #f2c14e;
+           border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700}
+ .note{color:#cbbd97;font-size:.92rem}
+ select{padding:.6rem;border-radius:8px;font-size:1rem}
+</style></head><body>
+<header>
+ <div class="trophy">🏆</div>
+ <h1>TikTok Oromo Creator Award — Ibsaa</h1>
+ <p class="sub">Filannoon banameera · Mo'ataan vote qofaan murtaa'a</p>
+ <p class="sub">Qopheessitoonni: Diaspora Oromoo Europe fi America · Ispoonsara: Waldaa Kuraa Galaan</p>
+ <div class="prize"><div>🥇 1ffaa: <b>Makiinaa</b></div><div>🥈 2ffaa: <b>iPhone 18 Pro Max</b></div></div>
+ <p><b>Vote 5 = $1 / €1</b> · Vote 5 = qarshii 200 · Vote 5 = riyaala 4</p>
+</header>
+<main>
+ <input type="search" id="q" placeholder="Dorgomaa barbaadi…">
+ <div class="grid" id="grid"></div>
+
+ <section class="panel" id="pay">
+  <h2>Vote godhi</h2>
+  <p id="sel">Dura dorgomaa filadhu.</p>
+  <label>Vote meeqa?
+   <select id="votes">
+    <option>5</option><option>10</option><option>25</option><option>50</option>
+    <option>100</option><option>250</option>
+   </select></label>
+  <label>Maallaqa
+   <select id="cur"><option>USD</option><option>EUR</option></select></label>
+  <p id="amount"></p>
+  <div id="paypal"></div>
+  <button id="paybtn" type="button">PayPal / Visa Card dhaan kaffali</button>
+  <p><a href="https://diensten.asnbank.nl/online/betaalverzoek/#/v2/108f5d55-1c2d-44f6-bb28-ed56bf119b7c/7ZLnR9yun8qlGk2qe7r5APvFt1HpjmAl" target="_blank" rel="noopener" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700">iDEAL / ASN baankii dhaan kaffali</a></p>
+  <p class="note">PayPal / Visa Card: kaffaltiin mirkanaa'inaan vote kee automatic dabala. iDEAL / ASN: harkaan lakkaa'ama, kaffaltee booda maqaa dorgomaa note irratti barreessi.</p>
+  <p id="msg" role="status"></p>
+ </section>
+
+ <section class="panel manual">
+  <h2>Karaa biraa (harkaan)</h2>
+  <p class="note">Telebirr, CBE fi ASN/iDEAL harkaan lakkaa'amu: kaffaltee booda
+   maqaa dorgomaa fi vote meeqa akka ta'e note irratti barreessi.
+   Lakkoofsi vote kaffaltiin erga mirkanaa'ee booda haaromfama.</p>
+  <a href="tel:*127%23" id="telebirr">Telebirr *127# bilbili</a>
+  <a href="tel:*847%23" id="cbe">CBE Birr *847# bilbili</a>
+  <a href="https://diensten.asnbank.nl/online/betaalverzoek/#/v2/108f5d55-1c2d-44f6-bb28-ed56bf119b7c/7ZLnR9yun8qlGk2qe7r5APvFt1HpjmAl" target="_blank" rel="noopener">ASN / iDEAL kaffali</a>
+  <p class="note" id="noteText"></p>
+ </section>
+</main>
+<script>
+let selected = null, contestants = [];
+const $ = (id) => document.getElementById(id);
+function note() {
+  return selected ? "@" + selected + " — vote " + $("votes").value : "";
+}
+function refresh() {
+  const v = Number($("votes").value), cur = $("cur").value;
+  $("sel").textContent = selected ? "Dorgomaa filatte: @" + selected : "Dura dorgomaa filadhu.";
+  $("amount").textContent = "Kaffaltii: " + (cur === "USD" ? "$" : "€") + (v / 5) +
+    " — vote " + v;
+  $("noteText").textContent = selected ? "Note: " + note() : "";
+}
+function render() {
+  const q = $("q").value.toLowerCase();
+  const grid = $("grid");
+  grid.textContent = "";
+  contestants
+    .filter((c) => c.handle.toLowerCase().includes(q))
+    .forEach((c) => {
+      const card = document.createElement("div");
+      card.className = "card" + (c.handle === selected ? " sel" : "");
+      const img = document.createElement("img");
+      img.className = "ava";
+      img.loading = "lazy";
+      img.alt = "@" + c.handle;
+      img.src = "https://unavatar.io/tiktok/" + encodeURIComponent(c.handle);
+      img.onerror = () => {
+        const fallback = document.createElement("div");
+        fallback.className = "ava";
+        fallback.textContent = c.handle.replace(/^@/, "").charAt(0).toUpperCase();
+        img.replaceWith(fallback);
+      };
+      const name = document.createElement("div");
+      name.textContent = "@" + c.handle;
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "Vote " + c.votes;
+      const btn = document.createElement("button");
+      btn.textContent = "Vote godhi";
+      btn.onclick = () => {
+        selected = c.handle; render(); refresh();
+        $("pay").scrollIntoView({ behavior: "smooth" });
+      };
+      card.append(img, name, badge, document.createElement("br"), btn);
+      grid.appendChild(card);
+    });
+}
+async function load() {
+  contestants = (await (await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/contestants")).json()).contestants;
+  render(); refresh();
+}
+$("q").oninput = render;
+$("votes").onchange = refresh;
+$("cur").value = new URLSearchParams(location.search).get("cur") === "EUR" ? "EUR" : "USD";
+$("cur").onchange = () => { location.search = "?cur=" + $("cur").value; };
+for (const id of ["telebirr", "cbe"]) {
+  $(id).addEventListener("click", () => {
+    if (note() && navigator.clipboard) navigator.clipboard.writeText(note()).catch(() => {});
+  });
+}
+load();
+// PayPal hosted-checkout return: payer approved on paypal.com and came back
+// with ?paid=1&token=<orderID>. Capture server-side so votes credit.
+// Server capture is idempotent per capture id, so a refresh cannot double-credit.
+(async () => {
+  const p = new URLSearchParams(location.search);
+  const orderID = p.get("token");
+  if (p.get("paid") === "1" && orderID) {
+    $("msg").textContent = "Kaffaltii mirkaneessaa jira...";
+    try {
+      const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/paypal/capture", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ orderID }),
+      });
+      const d = await r.json();
+      $("msg").textContent = r.ok
+        ? "Galatoomaa! Vote " + d.votes + " @" + d.handle + " dabaleera ✅"
+        : "Rakkoon uumameera: " + (d.error || "");
+    } catch (e) {
+      $("msg").textContent = "Kaffaltii mirkaneessuu hin dandeenye. Irra deebi'ii yaali.";
+    }
+    history.replaceState(null, "", location.pathname);
+    load();
+  }
+})();
+$("paybtn").onclick = async () => {
+  if (!selected) { $("msg").textContent = "Dura dorgomaa filadhu."; return; }
+  $("msg").textContent = "PayPal banamaa jira...";
+  const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/paypal/create-order", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({handle:selected,votes:Number($("votes").value),currency:$("cur").value})});
+  const d = await r.json();
+  if (d.approve) location.href = d.approve; else $("msg").textContent = "Rakkoo: " + (d.error || "hin banamne");
+};
+(function(){
+  const s = document.createElement("script");
+  s.src = "https://www.paypal.com/sdk/js?client-id=BAAFLUb15AUEAINMbJ6q7lkt3et6G0X5OpqrlHSnzL0Jt_RhInhXD7EXxiavIoWRDHRdVQl_VZKEQiaJmY&currency=" + $("cur").value + "&enable-funding=card&components=buttons";
+  s.onerror = () => { $("msg").textContent = "PayPal button hin banamne."; };
+  s.onload = () => paypal.Buttons({
+    createOrder: async () => {
+      if (!selected) { $("msg").textContent = "Dura dorgomaa filadhu."; throw new Error("no contestant"); }
+      const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/paypal/create-order", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ handle: selected, votes: Number($("votes").value), currency: $("cur").value }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "create-order failed");
+      return d.id;
+    },
+    onApprove: async (data) => {
+      const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/paypal/capture", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ orderID: data.orderID }),
+      });
+      const d = await r.json();
+      $("msg").textContent = r.ok
+        ? "Galatoomaa! Vote " + d.votes + " @" + d.handle + " dabaleera ✅"
+        : "Rakkoon uumameera: " + (d.error || "");
+      load();
+    },
+    onError: () => { $("msg").textContent = "Kaffaltiin hin xumuramne. Irra deebi'ii yaali."; },
+  }).render("#paypal");
+  document.head.appendChild(s);
+})();
+</script></body></html>
