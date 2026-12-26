@@ -52,20 +52,31 @@
   <p id="amount"></p>
   <div id="paypal"></div>
   <button id="paybtn" type="button">PayPal / Visa Card dhaan kaffali</button>
-  <p><a href="https://diensten.asnbank.nl/online/betaalverzoek/#/v2/108f5d55-1c2d-44f6-bb28-ed56bf119b7c/7ZLnR9yun8qlGk2qe7r5APvFt1HpjmAl" target="_blank" rel="noopener" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700">iDEAL / ASN baankii dhaan kaffali</a></p>
-  <p class="note">PayPal / Visa Card: kaffaltiin mirkanaa'inaan vote kee automatic dabala. iDEAL / ASN: harkaan lakkaa'ama, kaffaltee booda maqaa dorgomaa note irratti barreessi.</p>
+  
+  <p class="note">PayPal / Visa Card: kaffaltiin mirkanaa'inaan vote kee automatic dabala.</p>
   <p id="msg" role="status"></p>
  </section>
 
  <section class="panel manual">
   <h2>Karaa biraa (harkaan)</h2>
-  <p class="note">Telebirr, CBE fi ASN/iDEAL harkaan lakkaa'amu: kaffaltee booda
+  <p class="note">Telebirr fi CBE harkaan lakkaa'amu: kaffaltee booda
    maqaa dorgomaa fi vote meeqa akka ta'e note irratti barreessi.
    Lakkoofsi vote kaffaltiin erga mirkanaa'ee booda haaromfama.</p>
   <a href="tel:*127%23" id="telebirr">Telebirr *127# bilbili</a>
   <a href="tel:*847%23" id="cbe">CBE Birr *847# bilbili</a>
-  <a href="https://diensten.asnbank.nl/online/betaalverzoek/#/v2/108f5d55-1c2d-44f6-bb28-ed56bf119b7c/7ZLnR9yun8qlGk2qe7r5APvFt1HpjmAl" target="_blank" rel="noopener">ASN / iDEAL kaffali</a>
+  
   <p class="note" id="noteText"></p>
+ </section>
+
+ <section class="panel">
+  <h2>Yaada keessan kennaa 💬</h2>
+  <p class="note">Maqaa fi yaada keessan barreessaa — password hin barbaachisu.</p>
+  <input id="cName" placeholder="Maqaa keessan" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
+  <input id="cHandle" placeholder="Dorgomaa deeggartan (@maqaa, yoo barbaaddan)" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
+  <textarea id="cText" placeholder="Yaada keessan..." rows="3" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff"></textarea>
+  <button id="cSend" style="padding:.7rem 1.2rem;border-radius:10px;border:0;background:#f2c14e;color:#000;font-weight:700">Ergi</button>
+  <p id="cMsg" role="status"></p>
+  <div id="cList"></div>
  </section>
 </main>
 <script>
@@ -94,8 +105,9 @@ function render() {
       img.className = "ava";
       img.loading = "lazy";
       img.alt = "@" + c.handle;
-      img.src = "https://unavatar.io/tiktok/" + encodeURIComponent(c.handle);
+      img.src = "https://oromo-creator-award.aliyiebsa0.workers.dev/photos/" + c.handle.replace(/^@/, "").toLowerCase().replace(/[^a-z0-9._-]/g, "_") + ".jpg";
       img.onerror = () => {
+        if (!img.dataset.u) { img.dataset.u = "1"; img.src = "https://unavatar.io/tiktok/" + encodeURIComponent(c.handle); return; }
         const fallback = document.createElement("div");
         fallback.className = "ava";
         fallback.textContent = c.handle.replace(/^@/, "").charAt(0).toUpperCase();
@@ -191,4 +203,24 @@ $("paybtn").onclick = async () => {
   }).render("#paypal");
   document.head.appendChild(s);
 })();
+async function loadComments() {
+  try {
+    const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/comments");
+    const d = await r.json();
+    $("cList").innerHTML = (d.comments || []).map(c =>
+      '<p style="border-top:1px solid #333;padding:.5rem 0"><b>' +
+      c.name.replace(/</g, "&lt;") + "</b>" +
+      (c.handle ? ' <span style="color:#f2c14e">' + c.handle.replace(/</g, "&lt;") + "</span>" : "") +
+      "<br>" + c.text.replace(/</g, "&lt;") + "</p>").join("");
+  } catch (e) {}
+}
+$("cSend").addEventListener("click", async () => {
+  const name = $("cName").value.trim(), text = $("cText").value.trim();
+  if (!name || !text) { $("cMsg").textContent = "Maqaa fi yaada barreessi."; return; }
+  const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/comments", { method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name, handle: $("cHandle").value.trim(), text }) });
+  $("cMsg").textContent = r.ok ? "Galatoomaa! Yaadni keessan maxxanfameera ✅" : "Rakkoon uumameera, irra deebi'aa.";
+  if (r.ok) { $("cText").value = ""; loadComments(); }
+});
+loadComments();
 </script></body></html>
