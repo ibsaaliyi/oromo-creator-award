@@ -31,7 +31,7 @@
  <div class="trophy">🏆</div>
  <h1>TikTok Oromo Creator Award — Ibsaa</h1>
  <p class="sub">Filannoon banameera · Mo'ataan vote qofaan murtaa'a</p>
- <p class="sub">Qopheessitoonni: Diaspora Oromoo Europe fi America · Ispoonsara: Waldaa Kuraa Galaan</p>
+ <p class="sub">Qopheessitoonni: Diaspora Oromoo Europe fi America</p>
  <div class="prize"><div>🥇 1ffaa: <b>Makiinaa</b></div><div>🥈 2ffaa: <b>iPhone 18 Pro Max</b></div></div>
  <p><b>Vote 5 = $1 / €1</b> · Vote 5 = qarshii 200 · Vote 5 = riyaala 4</p>
 </header>
@@ -62,12 +62,11 @@
 
  <section class="panel manual">
   <h2>🇪🇹 Ethiopia — Telebirr / CBE</h2>
-  <p class="note">Vote 5 = 200 birr. Dura kaffali, sana booda unka armaan gadii guuti — kaffaltiin kee mirkanaa'inaan vote kee dabalama.</p>
+  <p class="note">Vote 5 = 200 birr. Telebirr yookiin CBE dhaan kaffaluuf, dura <b>lakkoofsa kaffaltii Ebsa irraa gaafadhu</b> — TikTok yookiin Facebook irratti ergaa isaaf ergi. Lakkoofsi as irratti hin mul'atu. Erga kaffaltee booda unka armaan gadii guuti — kaffaltiin kee mirkanaa'inaan vote kee dabalama.</p>
   <p>
    <a href="tel:*127%23" id="telebirr" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700;margin:.2rem">Telebirr *127# bilbili</a>
    <a href="tel:*847%23" id="cbe" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700;margin:.2rem">CBE *847# bilbili</a>
   </p>
-  <p class="note">Telebirr: +251 90 386 5459 &nbsp;·&nbsp; CBE: 1000450408143</p>
   <h3 style="margin:.8rem 0 .3rem">Kaffaleera ✅ (unka guuti)</h3>
   <input id="pName" placeholder="Maqaa keessan" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
   <input id="pPhone" placeholder="Lakkoofsa bilbilaa (kan ittiin kaffaltan)" style="width:100%;padding:.6rem;margin:.3rem 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff">
@@ -86,7 +85,7 @@
   <h2>Waa'ee Award fi Akkamitti Hojjeta 🏆</h2>
   <ul style="line-height:1.9;padding-left:1.2rem">
    <li><b>Kaayyoo:</b> uumtoota TikTok Afaan Oromoo kanneen sagalee fi aartii isaaniitiin saba isaaniif dhaabbatan jajjabeessuu fi badhaasuu.</li>
-   <li><b>Qindeessitoota:</b> Diaspora Oromoo Europe fi America. <b>Sponsor:</b> Waldaa Kuraa Galaan.</li>
+   <li><b>Qindeessitoota:</b> Diaspora Oromoo Europe fi America.</li>
    <li><b>Akkamitti vote godha:</b> 1) Dorgomaa kee filadhu. 2) <b>Vote bilisaa</b> guyyaatti 1 kennuu dandeessa, yookiin vote bitachuu dandeessa (vote 5 = $1). 3) Bitachuuf PayPal/Visa, yookiin Telebirr/CBE tiin kaffali. 4) Vote kee battaluma dabala.</li>
    <li><b>Mo'ataan akkamitti murteeffama:</b> vote isa guddaa argate mo'ata — murtiin hordoftoota harka jira.</li>
    <li><b>Badhaasni:</b> mo'ataa 1ffaaf konkolaataa 🚗, 2ffaaf iPhone 18 Pro Max 📱 kennama.</li>
@@ -104,7 +103,7 @@
    <li><b>Vote bilisaa:</b> nama tokko guyyaatti vote bilisaa 1 kennuu danda'a.</li>
    <li><b>Mo'ataan vote qofaan</b> murteeffama — vote isa guddaa argate mo'ata.</li>
    <li><b>Badhaasa:</b> 1ffaa — konkolaataa 🚗; 2ffaa — iPhone 18 Pro Max 📱.</li>
-   <li><b>Sponsor:</b> Waldaa Kuraa Galaan. <b>Qindeessitoota:</b> Diaspora Oromoo Europe fi America.</li>
+   <li><b>Qindeessitoota:</b> Diaspora Oromoo Europe fi America.</li>
    <li>Kaffaltiin PayPal/Visa mirkanaa'inaan vote automatic dabala; Telebirr/CBE harkaan lakkaa'ama.</li>
   </ul>
  </section>
@@ -236,36 +235,78 @@ $("paybtn").onclick = async () => {
   const d = await r.json();
   if (d.approve) location.href = d.approve; else $("msg").textContent = "Rakkoo: " + (d.error || "hin banamne");
 };
-(function(){
-  const s = document.createElement("script");
-  s.src = "https://www.paypal.com/sdk/js?client-id=BAAFLUb15AUEAINMbJ6q7lkt3et6G0X5OpqrlHSnzL0Jt_RhInhXD7EXxiavIoWRDHRdVQl_VZKEQiaJmY&currency=" + $("cur").value + "&enable-funding=card&components=buttons";
-  s.onerror = () => { $("msg").textContent = "PayPal button hin banamne."; };
-  s.onload = () => paypal.Buttons({
-    createOrder: async () => {
-      if (!selected) { $("msg").textContent = "Dura dorgomaa filadhu."; throw new Error("no contestant"); }
-      const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/paypal/create-order", {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ handle: selected, votes: Number($("votes").value), currency: $("cur").value }),
-      });
-      const d = await r.json();
-      if (!r.ok) throw new Error(d.error || "create-order failed");
-      return d.id;
-    },
-    onApprove: async (data) => {
-      const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/paypal/capture", {
-        method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ orderID: data.orderID }),
-      });
-      const d = await r.json();
-      $("msg").textContent = r.ok
-        ? "Galatoomaa! Vote " + d.votes + " @" + d.handle + " dabaleera ✅"
-        : "Rakkoon uumameera: " + (d.error || "");
-      load();
-    },
-    onError: () => { $("msg").textContent = "Kaffaltiin hin xumuramne. Irra deebi'ii yaali."; },
-  }).render("#paypal");
-  document.head.appendChild(s);
-})();
+// PayPal JS SDK: the official Buttons are the primary paid route.
+// The client id is fetched from /api/config at runtime — the same value
+// the server itself uses for its PayPal API calls — never baked into the
+// page. Load and render failures are caught and logged instead of being
+// swallowed: whenever the Buttons do not appear, the hosted-checkout
+// fallback button (#paybtn) stays visible as the backup route, and it is
+// hidden only once the SDK has actually rendered into #paypal.
+async function initPayPalButtons() {
+  // On any SDK failure the voter sees only this friendly note in #msg;
+  // technical details go to the console only.
+  const sdkFailed = (err) => {
+    if (err) console.error("PayPal Buttons unavailable:", err);
+    if (!$("msg").textContent) {
+      $("msg").textContent = "PayPal button hin banamne — button biraa fayyadamaa.";
+    }
+  };
+  try {
+    const cfg = await (await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/config")).json();
+    const cid = (cfg && cfg.paypalClientId) || "";
+    if (!cid) throw new Error("paypal client id missing from /api/config");
+    await new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      // Documented minimal parameter set: client-id from /api/config,
+      // currency from the page selector, intent=capture, components=buttons.
+      s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(cid) +
+        "&currency=" + $("cur").value +
+        "&intent=capture&components=buttons";
+      s.onload = () => resolve();
+      s.onerror = (ev) => reject(new Error("paypal sdk script failed to load: " + ((ev && ev.type) || "unknown")));
+      document.head.appendChild(s);
+    });
+    if (!window.paypal || typeof window.paypal.Buttons !== "function") {
+      throw new Error(
+        "paypal sdk loaded but Buttons unavailable (window.paypal: " + typeof window.paypal + ")"
+      );
+    }
+    await window.paypal.Buttons({
+      createOrder: async () => {
+        if (!selected) { $("msg").textContent = "Dura dorgomaa filadhu."; throw new Error("no contestant"); }
+        const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/paypal/create-order", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ handle: selected, votes: Number($("votes").value), currency: $("cur").value }),
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || "create-order failed");
+        return d.id;
+      },
+      onApprove: async (data) => {
+        const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/paypal/capture", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ orderID: data.orderID }),
+        });
+        const d = await r.json();
+        $("msg").textContent = r.ok
+          ? "Galatoomaa! Vote " + d.votes + " @" + d.handle + " dabaleera ✅"
+          : "Rakkoon uumameera: " + (d.error || "");
+        load();
+      },
+      onError: () => { $("msg").textContent = "Kaffaltiin hin xumuramne. Irra deebi'ii yaali."; },
+    }).render("#paypal");
+    if ($("paypal").children.length) {
+      // Official Buttons are on the page — the fallback is backup only.
+      $("paybtn").style.display = "none";
+    } else {
+      // render() resolved but produced no DOM content.
+      sdkFailed(new Error("Buttons.render() completed but #paypal is empty"));
+    }
+  } catch (e) {
+    sdkFailed(e);
+  }
+}
+initPayPalButtons();
 async function loadComments() {
   try {
     const r = await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/comments");
