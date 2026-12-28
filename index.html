@@ -64,7 +64,8 @@
 
  <section class="panel manual">
   <h2>🇪🇹 Ethiopia — Telebirr / CBE</h2>
-  <p class="note">Vote 5 = 200 birr. Telebirr yookiin CBE dhaan kaffaluuf, dura <b>lakkoofsa kaffaltii Ebsa irraa gaafadhu</b> — TikTok yookiin Facebook irratti ergaa isaaf ergi. Lakkoofsi as irratti hin mul'atu. Erga kaffaltee booda unka armaan gadii guuti — kaffaltiin kee mirkanaa'inaan vote kee dabalama.</p>
+  <p class="note">Vote 5 = 200 birr. Telebirr yookiin CBE dhaan lakkoofsa armaan gadii irratti kaffali. Erga kaffaltee booda unka armaan gadii guuti — kaffaltiin kee mirkanaa'inaan vote kee dabalama.</p>
+  <p style="font-size:1.15rem;font-weight:700;line-height:1.7">Telebirr: +251 90 386 5459 <button type="button" id="copyTelebirr" style="padding:.35rem .8rem;border-radius:8px;border:1px solid #f2c14e;background:transparent;color:#f2c14e;font-weight:700;cursor:pointer">📋 Koppii</button><br>CBE: 1000450408143 <button type="button" id="copyCbe" style="padding:.35rem .8rem;border-radius:8px;border:1px solid #f2c14e;background:transparent;color:#f2c14e;font-weight:700;cursor:pointer">📋 Koppii</button></p>
   <p>
    <a href="tel:*127%23" id="telebirr" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700;margin:.2rem">Telebirr *127# bilbili</a>
    <a href="tel:*847%23" id="cbe" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700;margin:.2rem">CBE *847# bilbili</a>
@@ -186,6 +187,14 @@ for (const id of ["telebirr", "cbe"]) {
     if (note() && navigator.clipboard) navigator.clipboard.writeText(note()).catch(() => {});
   });
 }
+for (const [id, num] of [["copyTelebirr", "+251903865459"], ["copyCbe", "1000450408143"]]) {
+  const el = $(id);
+  if (el) el.addEventListener("click", () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(num).catch(() => {});
+    el.textContent = "✅ Koppi'ameera";
+    setTimeout(() => { el.textContent = "📋 Koppii"; }, 2000);
+  });
+}
 load();
 $("freebtn").onclick = async () => {
   if (!selected) { $("fmsg").textContent = "Dura dorgomaa filadhu."; return; }
@@ -240,7 +249,7 @@ $("paybtn").onclick = async () => {
   if (d.approve) location.href = d.approve; else $("msg").textContent = "Rakkoo: " + (d.error || "hin banamne");
 };
 // PayPal JS SDK: the official Buttons are the primary paid route.
-// The client id is fetched from https://oromo-creator-award.aliyiebsa0.workers.dev/api/config at runtime — the same value
+// The client id is fetched from /api/config at runtime — the same value
 // the server itself uses for its PayPal API calls — never baked into the
 // page. Load and render failures are caught and logged instead of being
 // swallowed: whenever the Buttons do not appear, the hosted-checkout
@@ -258,10 +267,10 @@ async function initPayPalButtons() {
   try {
     const cfg = await (await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/config")).json();
     const cid = (cfg && cfg.paypalClientId) || "";
-    if (!cid) throw new Error("paypal client id missing from https://oromo-creator-award.aliyiebsa0.workers.dev/api/config");
+    if (!cid) throw new Error("paypal client id missing from /api/config");
     await new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      // Documented minimal parameter set: client-id from https://oromo-creator-award.aliyiebsa0.workers.dev/api/config,
+      // Documented minimal parameter set: client-id from /api/config,
       // currency from the page selector, intent=capture, components=buttons.
       s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(cid) +
         "&currency=" + $("cur").value +
