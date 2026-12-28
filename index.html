@@ -5,6 +5,7 @@
 <style>
  body{margin:0;font-family:system-ui,sans-serif;background:#14100a;color:#f5ead2}
  header{text-align:center;padding:2rem 1rem 1rem}
+ .poster{display:block;width:100%;max-width:880px;height:auto;margin:0 auto 1rem;border-radius:14px;border:1px solid #f2c14e55}
  .trophy{font-size:4rem}
  h1{color:#f2c14e;margin:.3rem 0}
  .sub{color:#cbbd97}
@@ -28,10 +29,11 @@
  select{padding:.6rem;border-radius:8px;font-size:1rem}
 </style></head><body>
 <header>
+ <img class="poster" src="https://oromo-creator-award.aliyiebsa0.workers.dev/photos/poster.jpg" alt="Oromo Bashaa Award">
  <div class="trophy">🏆</div>
  <h1>TikTok Oromo Creator Award — Ibsaa</h1>
  <p class="sub">Filannoon banameera · Mo'ataan vote qofaan murtaa'a</p>
- <p class="sub">Qopheessitoonni: Diaspora Oromoo Europe fi America</p>
+ <p class="sub">Qopheessitoonni: Diaspora Oromoo Europe fi America · Ispoonsara: Qeerroo Netherlands fi USA</p>
  <div class="prize"><div>🥇 1ffaa: <b>Makiinaa</b></div><div>🥈 2ffaa: <b>iPhone 18 Pro Max</b></div></div>
  <p><b>Vote 5 = $1 / €1</b> · Vote 5 = qarshii 200 · Vote 5 = riyaala 4</p>
 </header>
@@ -86,6 +88,7 @@
   <ul style="line-height:1.9;padding-left:1.2rem">
    <li><b>Kaayyoo:</b> uumtoota TikTok Afaan Oromoo kanneen sagalee fi aartii isaaniitiin saba isaaniif dhaabbatan jajjabeessuu fi badhaasuu.</li>
    <li><b>Qindeessitoota:</b> Diaspora Oromoo Europe fi America.</li>
+   <li><b>Ispoonsara:</b> Qeerroo Netherlands fi USA.</li>
    <li><b>Akkamitti vote godha:</b> 1) Dorgomaa kee filadhu. 2) <b>Vote bilisaa</b> guyyaatti 1 kennuu dandeessa, yookiin vote bitachuu dandeessa (vote 5 = $1). 3) Bitachuuf PayPal/Visa, yookiin Telebirr/CBE tiin kaffali. 4) Vote kee battaluma dabala.</li>
    <li><b>Mo'ataan akkamitti murteeffama:</b> vote isa guddaa argate mo'ata — murtiin hordoftoota harka jira.</li>
    <li><b>Badhaasni:</b> mo'ataa 1ffaaf konkolaataa 🚗, 2ffaaf iPhone 18 Pro Max 📱 kennama.</li>
@@ -104,6 +107,7 @@
    <li><b>Mo'ataan vote qofaan</b> murteeffama — vote isa guddaa argate mo'ata.</li>
    <li><b>Badhaasa:</b> 1ffaa — konkolaataa 🚗; 2ffaa — iPhone 18 Pro Max 📱.</li>
    <li><b>Qindeessitoota:</b> Diaspora Oromoo Europe fi America.</li>
+   <li><b>Ispoonsara:</b> Qeerroo Netherlands fi USA.</li>
    <li>Kaffaltiin PayPal/Visa mirkanaa'inaan vote automatic dabala; Telebirr/CBE harkaan lakkaa'ama.</li>
   </ul>
  </section>
@@ -236,7 +240,7 @@ $("paybtn").onclick = async () => {
   if (d.approve) location.href = d.approve; else $("msg").textContent = "Rakkoo: " + (d.error || "hin banamne");
 };
 // PayPal JS SDK: the official Buttons are the primary paid route.
-// The client id is fetched from /api/config at runtime — the same value
+// The client id is fetched from https://oromo-creator-award.aliyiebsa0.workers.dev/api/config at runtime — the same value
 // the server itself uses for its PayPal API calls — never baked into the
 // page. Load and render failures are caught and logged instead of being
 // swallowed: whenever the Buttons do not appear, the hosted-checkout
@@ -254,10 +258,10 @@ async function initPayPalButtons() {
   try {
     const cfg = await (await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/config")).json();
     const cid = (cfg && cfg.paypalClientId) || "";
-    if (!cid) throw new Error("paypal client id missing from /api/config");
+    if (!cid) throw new Error("paypal client id missing from https://oromo-creator-award.aliyiebsa0.workers.dev/api/config");
     await new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      // Documented minimal parameter set: client-id from /api/config,
+      // Documented minimal parameter set: client-id from https://oromo-creator-award.aliyiebsa0.workers.dev/api/config,
       // currency from the page selector, intent=capture, components=buttons.
       s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(cid) +
         "&currency=" + $("cur").value +
