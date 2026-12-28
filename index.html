@@ -12,6 +12,19 @@
  .prize{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1rem}
  .prize div{border:1px solid #f2c14e55;border-radius:12px;padding:.8rem 1.2rem}
  main{max-width:960px;margin:auto;padding:1rem}
+ .stats{display:flex;gap:.8rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+ .stat{flex:1 1 140px;border:1px solid #f2c14e55;border-radius:12px;padding:.9rem .6rem;text-align:center;background:#1d160c}
+ .statnum{display:block;font-size:1.7rem;font-weight:800;color:#f2c14e;line-height:1.15}
+ .statlab{color:#cbbd97;font-size:.9rem}
+ .live{display:inline-block;background:#b3202c;color:#fff;border-radius:999px;padding:.12rem .65rem;font-size:.78rem;font-weight:700;margin-left:.5rem;vertical-align:middle;letter-spacing:.05em}
+ .trow{display:flex;align-items:center;gap:.8rem;padding:.55rem .7rem;border:1px solid #f2c14e33;border-radius:10px;margin:.45rem 0;background:#171208;cursor:pointer}
+ .trow.first{border-color:#f2c14e;background:#241a0d}
+ .trow.sel{border-color:#f2c14e;box-shadow:0 0 0 2px #f2c14e66}
+ .rank{font-size:1.25rem;font-weight:800;min-width:2rem;text-align:center;color:#f2c14e}
+ .ava-sm{width:44px;height:44px;border-radius:50%;background:#f2c14e;color:#14100a;flex:none;
+      display:flex;align-items:center;justify-content:center;font-weight:700;object-fit:cover}
+ .tname{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .secttl{margin:1.4rem 0 .2rem}
  input[type=search]{width:100%;padding:.8rem;border-radius:10px;border:1px solid #555;background:#20180e;color:#fff;font-size:1rem}
  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
  .card{border:1px solid #f2c14e44;border-radius:12px;padding:1rem;text-align:center;background:#1d160c}
@@ -38,8 +51,17 @@
  <p><b>Vote 5 = $1 / €1</b> · Vote 5 = qarshii 200 · Vote 5 = riyaala 4</p>
 </header>
 <main>
- <input type="search" id="q" placeholder="Dorgomaa barbaadi…">
- <div class="grid" id="grid"></div>
+ <div class="stats">
+  <div class="stat"><span class="statnum" id="statCount">…</span><span class="statlab">Dorgomtoota</span></div>
+  <div class="stat"><span class="statnum" id="statVotes">…</span><span class="statlab">Vote waliigalaa</span></div>
+  <div class="stat"><span class="statnum">🚗 📱</span><span class="statlab">Badhaasa: Makiinaa · iPhone 18 Pro Max</span></div>
+ </div>
+
+ <section class="panel" id="top10panel">
+  <h2 style="margin-top:0">🏆 Sadarkaa — Top 10<span class="live">LIVE</span></h2>
+  <p class="note">Sadarkaan kun vote dhaan ofumaan tartiiba gala — dorgomaan vote guddaa argate dura jira. Dorgomaa tuqi, vote godhi.</p>
+  <div id="top10"></div>
+ </section>
 
  <section class="panel" id="pay">
   <h2>Vote godhi</h2>
@@ -64,8 +86,9 @@
 
  <section class="panel manual">
   <h2>🇪🇹 Ethiopia — Telebirr / CBE</h2>
-  <p class="note">Vote 5 = 200 birr. Telebirr yookiin CBE dhaan lakkoofsa armaan gadii irratti kaffali. Erga kaffaltee booda unka armaan gadii guuti — kaffaltiin kee mirkanaa'inaan vote kee dabalama.</p>
-  <p style="font-size:1.15rem;font-weight:700;line-height:1.7">Telebirr: +251 90 386 5459 <button type="button" id="copyTelebirr" style="padding:.35rem .8rem;border-radius:8px;border:1px solid #f2c14e;background:transparent;color:#f2c14e;font-weight:700;cursor:pointer">📋 Koppii</button><br>CBE: 1000450408143 <button type="button" id="copyCbe" style="padding:.35rem .8rem;border-radius:8px;border:1px solid #f2c14e;background:transparent;color:#f2c14e;font-weight:700;cursor:pointer">📋 Koppii</button></p>
+  <p class="note">Vote 5 = 200 birr. Telebirr yookiin CBE dhaan kaffali — lakkoofsa guutuu Ebsa irraa argadhu. Erga kaffaltee booda unka armaan gadii guuti — kaffaltiin kee mirkanaa'inaan vote kee dabalama.</p>
+  <p style="font-size:1.15rem;font-weight:700;line-height:1.7">Telebirr: ••••5459<br>CBE: ••••8143</p>
+  <p class="note">Lakkoofsa guutuu argachuuf Ebsa qunnamaa.</p>
   <p>
    <a href="tel:*127%23" id="telebirr" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700;margin:.2rem">Telebirr *127# bilbili</a>
    <a href="tel:*847%23" id="cbe" style="display:inline-block;padding:.7rem 1.1rem;border:1px solid #f2c14e;border-radius:10px;color:#f2c14e;text-decoration:none;font-weight:700;margin:.2rem">CBE *847# bilbili</a>
@@ -83,6 +106,10 @@
   <p id="pMsg" role="status"></p>
   <p class="note" id="noteText"></p>
  </section>
+
+ <h2 class="secttl">👥 Dorgomtoota hunda</h2>
+ <input type="search" id="q" placeholder="Dorgomaa barbaadi…">
+ <div class="grid" id="grid"></div>
 
  <section class="panel">
   <h2>Waa'ee Award fi Akkamitti Hojjeta 🏆</h2>
@@ -137,6 +164,54 @@ function refresh() {
     " — vote " + v;
   $("noteText").textContent = selected ? "Note: " + note() : "";
 }
+function photoFile(handle) {
+  return handle.replace(/^@/, "").toLowerCase().replace(/[^a-z0-9._-]/g, "_") + ".jpg";
+}
+function makeAvatar(c, cls) {
+  const img = document.createElement("img");
+  img.className = cls;
+  img.loading = "lazy";
+  img.alt = "@" + c.handle;
+  img.src = "https://oromo-creator-award.aliyiebsa0.workers.dev/photos/" + photoFile(c.handle);
+  img.onerror = () => {
+    if (!img.dataset.u) { img.dataset.u = "1"; img.src = "https://unavatar.io/tiktok/" + encodeURIComponent(c.handle); return; }
+    const fallback = document.createElement("div");
+    fallback.className = cls;
+    fallback.textContent = c.handle.replace(/^@/, "").charAt(0).toUpperCase();
+    img.replaceWith(fallback);
+  };
+  return img;
+}
+function selectContestant(handle) {
+  selected = handle; render(); renderTop10(); refresh();
+  $("pay").scrollIntoView({ behavior: "smooth" });
+}
+function renderStats() {
+  $("statCount").textContent = contestants.length;
+  $("statVotes").textContent = contestants.reduce((s, c) => s + c.votes, 0);
+}
+function renderTop10() {
+  const box = $("top10");
+  box.textContent = "";
+  const sorted = [...contestants].sort((a, b) =>
+    b.votes - a.votes || (a.handle < b.handle ? -1 : a.handle > b.handle ? 1 : 0));
+  sorted.slice(0, 10).forEach((c, i) => {
+    const row = document.createElement("div");
+    row.className = "trow" + (i === 0 ? " first" : "") + (c.handle === selected ? " sel" : "");
+    const rank = document.createElement("span");
+    rank.className = "rank";
+    rank.textContent = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : String(i + 1);
+    const name = document.createElement("span");
+    name.className = "tname";
+    name.textContent = "@" + c.handle;
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = "Vote " + c.votes;
+    row.append(rank, makeAvatar(c, "ava-sm"), name, badge);
+    row.onclick = () => selectContestant(c.handle);
+    box.appendChild(row);
+  });
+}
 function render() {
   const q = $("q").value.toLowerCase();
   const grid = $("grid");
@@ -146,18 +221,7 @@ function render() {
     .forEach((c) => {
       const card = document.createElement("div");
       card.className = "card" + (c.handle === selected ? " sel" : "");
-      const img = document.createElement("img");
-      img.className = "ava";
-      img.loading = "lazy";
-      img.alt = "@" + c.handle;
-      img.src = "https://oromo-creator-award.aliyiebsa0.workers.dev/photos/" + c.handle.replace(/^@/, "").toLowerCase().replace(/[^a-z0-9._-]/g, "_") + ".jpg";
-      img.onerror = () => {
-        if (!img.dataset.u) { img.dataset.u = "1"; img.src = "https://unavatar.io/tiktok/" + encodeURIComponent(c.handle); return; }
-        const fallback = document.createElement("div");
-        fallback.className = "ava";
-        fallback.textContent = c.handle.replace(/^@/, "").charAt(0).toUpperCase();
-        img.replaceWith(fallback);
-      };
+      const img = makeAvatar(c, "ava");
       const name = document.createElement("div");
       name.textContent = "@" + c.handle;
       const badge = document.createElement("span");
@@ -165,17 +229,14 @@ function render() {
       badge.textContent = "Vote " + c.votes;
       const btn = document.createElement("button");
       btn.textContent = "Vote godhi";
-      btn.onclick = () => {
-        selected = c.handle; render(); refresh();
-        $("pay").scrollIntoView({ behavior: "smooth" });
-      };
+      btn.onclick = () => selectContestant(c.handle);
       card.append(img, name, badge, document.createElement("br"), btn);
       grid.appendChild(card);
     });
 }
 async function load() {
   contestants = (await (await fetch("https://oromo-creator-award.aliyiebsa0.workers.dev/api/contestants")).json()).contestants;
-  render(); refresh();
+  renderStats(); renderTop10(); render(); refresh();
 }
 $("q").oninput = render;
 $("votes").onchange = refresh;
@@ -185,14 +246,6 @@ for (const id of ["telebirr", "cbe"]) {
   const el = $(id);
   if (el) el.addEventListener("click", () => {
     if (note() && navigator.clipboard) navigator.clipboard.writeText(note()).catch(() => {});
-  });
-}
-for (const [id, num] of [["copyTelebirr", "+251903865459"], ["copyCbe", "1000450408143"]]) {
-  const el = $(id);
-  if (el) el.addEventListener("click", () => {
-    if (navigator.clipboard) navigator.clipboard.writeText(num).catch(() => {});
-    el.textContent = "✅ Koppi'ameera";
-    setTimeout(() => { el.textContent = "📋 Koppii"; }, 2000);
   });
 }
 load();
